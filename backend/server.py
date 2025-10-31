@@ -37,6 +37,47 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# AKER Otomotiv Models
+class ContactMessage(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    subject: str
+    message: str
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: str = "new"  # new, read, replied
+
+class ContactMessageCreate(BaseModel):
+    name: str
+    email: str
+    phone: str
+    subject: str
+    message: str
+
+class ProductInquiry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    product_type: str
+    vehicle_info: str
+    message: str
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: str = "new"  # new, processing, completed
+
+class ProductInquiryCreate(BaseModel):
+    name: str
+    email: str
+    phone: str
+    product_type: str
+    vehicle_info: str
+    message: str
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -65,6 +106,53 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+# AKER Otomotiv Endpoints
+@api_router.post("/contact", response_model=ContactMessage)
+async def create_contact_message(input: ContactMessageCreate):
+    message_dict = input.model_dump()
+    message_obj = ContactMessage(**message_dict)
+    
+    # Convert to dict and serialize datetime to ISO string for MongoDB
+    doc = message_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    _ = await db.contact_messages.insert_one(doc)
+    logger.info(f"New contact message received from {input.email}")
+    return message_obj
+
+@api_router.get("/contact", response_model=List[ContactMessage])
+async def get_contact_messages():
+    messages = await db.contact_messages.find({}, {"_id": 0}).to_list(1000)
+    
+    for msg in messages:
+        if isinstance(msg['timestamp'], str):
+            msg['timestamp'] = datetime.fromisoformat(msg['timestamp'])
+    
+    return messages
+
+@api_router.post("/product-inquiry", response_model=ProductInquiry)
+async def create_product_inquiry(input: ProductInquiryCreate):
+    inquiry_dict = input.model_dump()
+    inquiry_obj = ProductInquiry(**inquiry_dict)
+    
+    # Convert to dict and serialize datetime to ISO string for MongoDB
+    doc = inquiry_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    _ = await db.product_inquiries.insert_one(doc)
+    logger.info(f"New product inquiry received from {input.email}")
+    return inquiry_obj
+
+@api_router.get("/product-inquiry", response_model=List[ProductInquiry])
+async def get_product_inquiries():
+    inquiries = await db.product_inquiries.find({}, {"_id": 0}).to_list(1000)
+    
+    for inq in inquiries:
+        if isinstance(inq['timestamp'], str):
+            inq['timestamp'] = datetime.fromisoformat(inq['timestamp'])
+    
+    return inquiries
 
 # Include the router in the main app
 app.include_router(api_router)

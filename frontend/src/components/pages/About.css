@@ -1,0 +1,306 @@
+/* About Page Styles */
+.about {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.about .hero {
+  background: linear-gradient(135deg, var(--aker-blue), #2C5282);
+  color: var(--aker-white);
+  padding: var(--spacing-xxl) 0;
+  text-align: center;
+}
+
+.about .hero-title {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+  color: var(--aker-white);
+}
+
+.about .hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--aker-orange);
+  font-weight: 600;
+}
+
+/* Story Section */
+.story {
+  padding: var(--spacing-xxl) 0;
+  background: var(--aker-white);
+}
+
+.content-block {
+  padding: var(--spacing-lg);
+}
+
+.content-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--aker-dark-gray);
+}
+
+.image-block {
+  padding: var(--spacing-lg);
+}
+
+.placeholder-image {
+  background: var(--aker-light-gray);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xxl);
+  text-align: center;
+  border: 2px dashed var(--aker-dark-gray);
+  color: var(--aker-dark-gray);
+}
+
+.image-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Mission & Vision */
+.mission-vision {
+  background: var(--aker-light-gray);
+  padding: var(--spacing-xxl) 0;
+}
+
+.mission-card,
+.vision-card {
+  height: 100%;
+  border-left: 4px solid var(--aker-orange);
+}
+
+.mission-card .card-icon,
+.vision-card .card-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.mission-card .card-title,
+.vision-card .card-title {
+  color: var(--aker-blue);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.mission-card .card-text,
+.vision-card .card-text {
+  line-height: 1.6;
+  color: var(--aker-dark-gray);
+}
+
+/* Values Section */
+.values {
+  padding: var(--spacing-xxl) 0;
+  background: var(--aker-white);
+}
+
+.value-card {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: var(--aker-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  height: 100%;
+  border-top: 4px solid var(--aker-orange);
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.value-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.value-title {
+  font-size: 1.25rem;
+  color: var(--aker-blue);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.value-description {
+  color: var(--aker-dark-gray);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Team Section */
+.team {
+  background: var(--aker-light-gray);
+  padding: var(--spacing-xxl) 0;
+}
+
+.team-content {
+  margin-top: var(--spacing-xl);
+}
+
+.team-description {
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+}
+
+.team-description p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--aker-dark-gray);
+  margin-bottom: var(--spacing-lg);
+}
+
+.team-cta {
+  margin-top: var(--spacing-lg);
+}
+
+.team-cta .btn {
+  background-color: var(--aker-white);
+  color: var(--aker-blue);
+  border: 2px solid var(--aker-white);
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 1rem;
+}
+
+.team-cta .btn:hover {
+  background-color: var(--aker-orange);
+  color: var(--aker-white);
+  border-color: var(--aker-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.team-image {
+  padding: var(--spacing-lg);
+}
+
+/* Experience Section */
+.experience {
+  padding: var(--spacing-xxl) 0;
+  background: var(--aker-blue);
+  color: var(--aker-white);
+}
+
+.experience .section-title {
+  color: var(--aker-white);
+  text-align: center;
+}
+
+.experience-card {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.experience-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--aker-orange);
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-heading);
+}
+
+.experience-label {
+  font-size: 1rem;
+  color: var(--aker-white);
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .about .hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .content-block,
+  .image-block {
+    padding: var(--spacing-md);
+  }
+  
+  .mission-card,
+  .vision-card {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .value-card {
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .team-description,
+  .team-image {
+    padding: var(--spacing-md);
+  }
+  
+  .experience-number {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about .hero-title {
+    font-size: 2rem;
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .value-icon {
+    font-size: 2.5rem;
+  }
+  
+  .experience-number {
+    font-size: 2rem;
+  }
+}
+
+/* Dark Theme */
+[data-theme="dark"] .story,
+[data-theme="dark"] .values {
+  background: var(--aker-black);
+}
+
+[data-theme="dark"] .mission-vision,
+[data-theme="dark"] .team {
+  background: #2D3748;
+}
+
+[data-theme="dark"] .content-text,
+[data-theme="dark"] .card-text,
+[data-theme="dark"] .value-description,
+[data-theme="dark"] .team-description p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .value-card {
+  background: #2D3748;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .placeholder-image {
+  background: #2D3748;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}

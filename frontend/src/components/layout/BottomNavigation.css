@@ -1,0 +1,125 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--background-light);
+  border-top: 1px solid var(--surface-light);
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: var(--spacing-sm);
+  border: none;
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 60px;
+  border-radius: var(--radius-md);
+  gap: var(--spacing-xs);
+}
+
+.nav-item:hover {
+  background-color: var(--surface-light);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-fast);
+}
+
+.nav-item.active svg {
+  transform: scale(1.1);
+}
+
+.nav-label {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .nav-item {
+    min-height: 56px;
+    padding: var(--spacing-xs);
+  }
+  
+  .nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .nav-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-container {
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+  
+  .nav-item {
+    min-height: 64px;
+  }
+  
+  .nav-item svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .nav-label {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Desktop adjustments */
+@media (min-width: 1025px) {
+  .nav-container {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+  
+  .nav-item {
+    min-height: 72px;
+    max-width: 200px;
+  }
+  
+  .nav-item svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .nav-label {
+    font-size: var(--font-size-sm);
+  }
+}
